@@ -86,7 +86,7 @@ apart. One is listed, which compares two times by the clock.
 
 The exit code is 0 when every family passed, 1 when one failed, and 2 for
 a command line it cannot read or a family it does not know. The
-toolkit's own program, built from `Fortrania.Spice.TSpice` and run on
+toolkit's own program, built from `Fortrania.Spice.Toolkit.TSpice` and run on
 disk, stays the full check.
 
 **Two translations are timed against each other in one job, in turn.**

@@ -2,7 +2,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Reflection;
 using Fortrania.Runtime;
-using Fortrania.Spice.TSpice;
+using Fortrania.Spice.Toolkit.TSpice;
 
 namespace Fortrania.Spice.TestRunner;
 

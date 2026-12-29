@@ -9,7 +9,7 @@
 
   <ItemGroup>
     <!-- The translated test program. -->
-    <ProjectReference Include="../../../../libraries/toolkit/src/Fortrania.Spice.TSpice/Fortrania.Spice.TSpice.csproj" />
+    <ProjectReference Include="../../../../libraries/toolkit/src/Fortrania.Spice.Toolkit.TSpice/Fortrania.Spice.Toolkit.TSpice.csproj" />
   </ItemGroup>
 
   <ItemGroup>

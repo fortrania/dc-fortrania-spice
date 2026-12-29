@@ -5,7 +5,7 @@
          what the toolkit's solution built where that is already there. A
          project a solution only refers to is built as its own default. -->
     <Project Path="../../libraries/toolkit/src/Fortrania.Spice.Toolkit/Fortrania.Spice.Toolkit.csproj" />
-    <Project Path="../../libraries/toolkit/src/Fortrania.Spice.TSpice/Fortrania.Spice.TSpice.csproj" />
+    <Project Path="../../libraries/toolkit/src/Fortrania.Spice.Toolkit.TSpice/Fortrania.Spice.Toolkit.TSpice.csproj" />
     <Project Path="src/Fortrania.Spice.TestRunner/Fortrania.Spice.TestRunner.csproj" />
     <Project Path="src/Fortrania.Spice.Translation/Fortrania.Spice.Translation.csproj" />
   </Folder>

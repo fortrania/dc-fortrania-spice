@@ -1,0 +1,16 @@
+{
+  "format": 4,
+  "project": "Fortrania.Spice.Toolkit.Version",
+  "ownBytes": 1072,
+  "reachBytes": 381256,
+  "references": ["Fortrania.Spice.Toolkit"],
+  "sources": [
+    {
+      "name": "Version",
+      "namespace": "Fortrania.Spice.Toolkit.Version",
+      "class": "VersionMain",
+      "uses": ["Fortrania.Spice.Toolkit.SpiceLib","Fortrania.Spice.Toolkit.Support"],
+      "procedures": []
+    }
+  ]
+}

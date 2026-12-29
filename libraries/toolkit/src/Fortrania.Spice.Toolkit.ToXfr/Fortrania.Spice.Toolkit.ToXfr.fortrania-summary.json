@@ -1,0 +1,16 @@
+{
+  "format": 4,
+  "project": "Fortrania.Spice.Toolkit.ToXfr",
+  "ownBytes": 0,
+  "reachBytes": 380184,
+  "references": ["Fortrania.Spice.Toolkit"],
+  "sources": [
+    {
+      "name": "ToXfr",
+      "namespace": "Fortrania.Spice.Toolkit.ToXfr",
+      "class": "ToXfrMain",
+      "uses": ["Fortrania.Spice.Toolkit.SpiceLib","Fortrania.Spice.Toolkit.Support"],
+      "procedures": []
+    }
+  ]
+}

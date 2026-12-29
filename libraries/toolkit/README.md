@@ -8,12 +8,12 @@ Fortrania, and committed as it was translated.
 | Category | `libraries/` |
 | Kind | library, the toolkit's test program, and its utility programs |
 | Solution | `Fortrania.Spice.Toolkit.slnx` |
-| Projects | `src/Fortrania.Spice.Toolkit`, `src/Fortrania.Spice.TSpice`, a project for each program in `src/`, `test/Fortrania.Spice.Toolkit.Tests` |
+| Projects | `src/Fortrania.Spice.Toolkit`, `src/Fortrania.Spice.Toolkit.TSpice`, a project for each program in `src/`, `test/Fortrania.Spice.Toolkit.Tests` |
 
 ## What it does
 
 `Fortrania.Spice.Toolkit` is the toolkit's main library, `spicelib`,
-with its support routines; `Fortrania.Spice.TSpice` is the toolkit's
+with its support routines; `Fortrania.Spice.Toolkit.TSpice` is the toolkit's
 own test program, with its test utilities, calling into the library. The
 toolkit's programs each have a project named for them, and call into the
 library too:
@@ -79,11 +79,11 @@ text and the root `NOTICE`. A package is never committed.
 The toolkit's tests run from `tools/translation`'s test runner, which
 builds the test program, or from the program itself:
 
-    dotnet libraries/toolkit/src/Fortrania.Spice.TSpice/bin/Debug/net10.0/Fortrania.Spice.TSpice.dll
+    dotnet libraries/toolkit/src/Fortrania.Spice.Toolkit.TSpice/bin/Debug/net10.0/Fortrania.Spice.Toolkit.TSpice.dll
 
 A program runs the same way, with the arguments NAIF's own takes:
 
-    dotnet libraries/toolkit/src/Fortrania.Spice.Brief/bin/Debug/net10.0/Fortrania.Spice.Brief.dll -h
+    dotnet libraries/toolkit/src/Fortrania.Spice.Toolkit.Brief/bin/Debug/net10.0/Fortrania.Spice.Toolkit.Brief.dll -h
 
 On Windows a text kernel is to have that system's line ends, as NAIF's
 build there asks too.

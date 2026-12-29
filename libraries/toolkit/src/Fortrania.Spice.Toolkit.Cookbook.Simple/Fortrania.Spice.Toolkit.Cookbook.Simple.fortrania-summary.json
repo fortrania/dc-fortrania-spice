@@ -1,0 +1,16 @@
+{
+  "format": 4,
+  "project": "Fortrania.Spice.Toolkit.Cookbook.Simple",
+  "ownBytes": 880,
+  "reachBytes": 381064,
+  "references": ["Fortrania.Spice.Toolkit"],
+  "sources": [
+    {
+      "name": "Simple",
+      "namespace": "Fortrania.Spice.Toolkit.Cookbook.Simple",
+      "class": "SimpleMain",
+      "uses": ["Fortrania.Spice.Toolkit.SpiceLib"],
+      "procedures": []
+    }
+  ]
+}

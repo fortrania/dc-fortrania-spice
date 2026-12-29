@@ -40,7 +40,7 @@
           "Fortrania.Runtime": "[0.1.0-ci.319, )"
         }
       },
-      "fortrania.spice.tspice": {
+      "fortrania.spice.toolkit.tspice": {
         "type": "Project",
         "dependencies": {
           "Fortrania.Runtime": "[0.1.0-ci.319, )",
