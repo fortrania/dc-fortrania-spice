@@ -65,7 +65,9 @@ jobs:
         env:
           ROUNDS: ${{ inputs.rounds || '1' }}
           LEVELS: ${{ inputs.levels || 'O2' }}
-        run: sh "$PROGRAM/race.sh" "$ROUNDS" "$LEVELS" | tee race.md
+        run: |
+          set -o pipefail
+          sh "$PROGRAM/race.sh" "$ROUNDS" "$LEVELS" | tee race.md
       - name: Put the times on the run's page
         if: always()
         run: |

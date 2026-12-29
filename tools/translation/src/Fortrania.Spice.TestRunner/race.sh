@@ -46,7 +46,7 @@ command -v gfortran > /dev/null 2>&1 || fail "gfortran is not on the path."
 build_native() {
     level=$1
     folder="$OUT/native-$level"
-    [ -x "$folder/tspice" ] && return 0
+    [ -x "$folder/test-program" ] && return 0
 
     echo "Building natively at -$level, once." >&2
     options="-m64 -c -std=legacy -w -$level"
@@ -65,7 +65,7 @@ build_native() {
     done
 
     gfortran $options -x f77 -I"$SOURCES/tspice" "$SOURCES/tspice/tspice.pgm" -o "$folder/main.o" \
-        && gfortran -m64 -static -o "$folder/tspice" "$folder/main.o" "$folder/tspice.a" "$folder/testutil.a" "$folder/support.a" "$folder/spicelib.a" \
+        && gfortran -m64 -static -o "$folder/test-program" "$folder/main.o" "$folder/tspice.a" "$folder/testutil.a" "$folder/support.a" "$folder/spicelib.a" \
         || fail "The test program did not build at -$level."
 }
 
@@ -93,7 +93,7 @@ done
 round=1
 while [ "$round" -le "$ROUNDS" ]; do
     for level in $LEVELS; do
-        run_timed "native-$level" "$round" "$OUT/native-$level/tspice"
+        run_timed "native-$level" "$round" "$OUT/native-$level/test-program"
     done
     run_timed translated "$round" dotnet "$RUNNER" --disk --local-buffers balanced
     round=$((round + 1))
