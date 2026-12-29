@@ -108,11 +108,21 @@ echo "| Program | Fastest by the clock | In the program | In the kernel |"
 echo "|---|---|---|---|"
 sort -t "$(printf '\t')" -k1,1 -k3,3n "$OUT/times.tsv" | awk -F '\t' '!seen[$1]++ { printf "| %s | %s s | %s s | %s s |\n", $1, $3, $4, $5 }'
 echo
+# What each found, in its first round: NAIF's program says it family by
+# family, and the runner of the translation in its last line.
+echo "| Program | What its families found |"
+echo "|---|---|"
 for name in $(cut -f 1 "$OUT/times.tsv" | sort -u); do
-    echo "What $name wrote last, in round 1:"
-    echo
-    echo '```'
-    tail -n 6 "$OUT/$name/1/out.txt"
-    echo '```'
-    echo
+    out="$OUT/$name/1/out.txt"
+    case "$name" in
+        native-*)
+            tested=$(grep -c '^Testing --- Test Family' "$out" || true)
+            passed=$(grep -c '^Passed  --- Test Family' "$out" || true)
+            failed=$(grep '^FAILURE for Test Family' "$out" | sed 's/.*: //' | tr '\n' ' ' || true)
+            echo "| $name | $tested families, $passed passed${failed:+; failed: $failed}|"
+            ;;
+        *)
+            echo "| $name | $(tail -n 1 "$out") |"
+            ;;
+    esac
 done

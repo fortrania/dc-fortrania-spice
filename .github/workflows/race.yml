@@ -63,8 +63,8 @@ jobs:
         run: dotnet build "$PROGRAM" -c Release --no-restore -v:q
       - name: Race
         env:
-          ROUNDS: ${{ inputs.rounds || '1' }}
-          LEVELS: ${{ inputs.levels || 'O2' }}
+          ROUNDS: ${{ inputs.rounds || '3' }}
+          LEVELS: ${{ inputs.levels || 'O2 O0' }}
         run: |
           set -o pipefail
           sh "$PROGRAM/race.sh" "$ROUNDS" "$LEVELS" | tee race.md
