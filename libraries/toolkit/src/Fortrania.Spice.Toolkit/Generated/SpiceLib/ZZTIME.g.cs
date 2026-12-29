@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_ZZTIME()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(7792);
+        byte* __state = _context.Heap.AllocateSavedState(7792);
         int* first = (int*)(__state + 7784);
         byte* months = __state + 5451;
         first[0] = 1;

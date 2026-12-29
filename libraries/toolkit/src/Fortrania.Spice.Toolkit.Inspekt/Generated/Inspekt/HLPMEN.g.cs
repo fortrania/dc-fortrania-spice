@@ -34,7 +34,7 @@ public unsafe partial class InspektMain
     private byte* _load_HLPMEN()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(47360);
+        byte* __state = _context.Heap.AllocateSavedState(47360);
         byte* optnam = __state + 46960;
         Assign(optnam, 2, __text + 3368 /* "P" */, 1);
         Assign(optnam + 2, 2, __text + 3376 /* "Q" */, 1);

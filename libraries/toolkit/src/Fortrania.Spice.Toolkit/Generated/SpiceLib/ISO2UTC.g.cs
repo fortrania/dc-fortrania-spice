@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_ISO2UTC()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(64);
+        byte* __state = _context.Heap.AllocateSavedState(64);
         byte* months = __state + 0;
         byte* imonth = __state + 40;
         Assign(months, 3, __text + 75488 /* "???" */, 3);

@@ -33,7 +33,7 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_FILREG()
     {
-        byte* __state = _stateMemory.Allocate(25504);
+        byte* __state = _context.Heap.AllocateSavedState(25504);
         _state_FILREG = __state;
         return __state;
     }

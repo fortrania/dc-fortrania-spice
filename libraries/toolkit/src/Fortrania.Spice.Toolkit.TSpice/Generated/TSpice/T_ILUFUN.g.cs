@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_T_ILUFUN()
     {
-        byte* __state = _stateMemory.Allocate(272);
+        byte* __state = _context.Heap.AllocateSavedState(272);
         _state_T_ILUFUN = __state;
         return __state;
     }

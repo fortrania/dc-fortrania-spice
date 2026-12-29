@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_EV2LIN()
     {
-        byte* __state = _stateMemory.Allocate(3352);
+        byte* __state = _context.Heap.AllocateSavedState(3352);
         int* doinit = (int*)(__state + 3336);
         doinit[0] = 1;
         _state_EV2LIN = __state;

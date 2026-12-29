@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_ZZGFSSIN()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(88);
+        byte* __state = _context.Heap.AllocateSavedState(88);
         int* first = (int*)(__state + 84);
         byte* svobs = __state + 0;
         byte* svtarg = __state + 40;

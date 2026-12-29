@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_SURFNM()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(264);
+        byte* __state = _context.Heap.AllocateSavedState(264);
         byte* mssg = __state + 32;
         Assign(mssg, 32, __text + 131600 /* "Axis A was nonpositive." */, 23);
         Assign(mssg + 32, 32, __text + 131624 /* "Axis B was nonpositive." */, 23);

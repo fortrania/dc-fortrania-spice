@@ -33,7 +33,7 @@ public unsafe partial class MkDskMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ADDCOM()
     {
-        byte* __state = _stateMemory.Allocate(2552016);
+        byte* __state = _context.Heap.AllocateSavedState(2552016);
         _state_ADDCOM = __state;
         return __state;
     }

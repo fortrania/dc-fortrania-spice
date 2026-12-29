@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_GFSTEP()
     {
-        byte* __state = _stateMemory.Allocate(16);
+        byte* __state = _context.Heap.AllocateSavedState(16);
         double* svstep = (double*)(__state + 0);
         svstep[0] = -1.0;
         _state_GFSTEP = __state;

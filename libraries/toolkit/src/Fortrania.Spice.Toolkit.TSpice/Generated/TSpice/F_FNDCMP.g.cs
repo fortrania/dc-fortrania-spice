@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_FNDCMP()
     {
-        byte* __state = _stateMemory.Allocate(44000528);
+        byte* __state = _context.Heap.AllocateSavedState(44000528);
         _state_F_FNDCMP = __state;
         return __state;
     }

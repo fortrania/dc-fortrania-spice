@@ -34,7 +34,7 @@ public unsafe partial class Support
     private byte* _load_CURTIM()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(136);
+        byte* __state = _context.Heap.AllocateSavedState(136);
         byte* month = __state + 6;
         Assign(month, 3, __text + 4880 /* "JAN" */, 3);
         Assign(month + 3, 3, __text + 4888 /* "FEB" */, 3);

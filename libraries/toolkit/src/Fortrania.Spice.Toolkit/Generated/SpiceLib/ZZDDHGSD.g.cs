@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_ZZDDHGSD()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(104);
+        byte* __state = _context.Heap.AllocateSavedState(104);
         byte* clslst = __state + 0;
         byte* stramh = __state + 24;
         byte* strarc = __state + 56;

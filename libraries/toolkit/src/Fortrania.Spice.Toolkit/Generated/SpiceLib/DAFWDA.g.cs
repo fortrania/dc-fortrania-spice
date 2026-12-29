@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DAFWDA()
     {
-        byte* __state = _stateMemory.Allocate(1024);
+        byte* __state = _context.Heap.AllocateSavedState(1024);
         _state_DAFWDA = __state;
         return __state;
     }

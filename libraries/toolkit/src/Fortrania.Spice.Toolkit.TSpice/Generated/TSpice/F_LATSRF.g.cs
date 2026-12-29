@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_LATSRF()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(19376);
+        byte* __state = _context.Heap.AllocateSavedState(19376);
         byte* refs = __state + 5856;
         int* nrefs = (int*)(__state + 18460);
         byte* trgnms = __state + 6304;

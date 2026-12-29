@@ -3,6 +3,7 @@
     "MkSpk": [
       "CHCKDO.g.cs",
       "CMLARG.g.cs",
+      "FortranProject.g.cs",
       "MKSPK.g.cs",
       "MkSpkMain.Text.g.cs",
       "MkSpkMain.g.cs",

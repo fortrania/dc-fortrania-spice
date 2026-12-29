@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_PLTNP()
     {
-        byte* __state = _stateMemory.Allocate(1304);
+        byte* __state = _context.Heap.AllocateSavedState(1304);
         int* next = (int*)(__state + 1256);
         int* pred = (int*)(__state + 1268);
         next[0] = 2;

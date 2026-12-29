@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_STR2ET()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(1240);
+        byte* __state = _context.Heap.AllocateSavedState(1240);
         byte* defzon = __state + 528;
         byte* defsys = __state + 512;
         byte* mixed = __state + 576;

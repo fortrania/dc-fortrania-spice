@@ -33,7 +33,7 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_T_TRAJFN()
     {
-        byte* __state = _stateMemory.Allocate(208);
+        byte* __state = _context.Heap.AllocateSavedState(208);
         _state_T_TRAJFN = __state;
         return __state;
     }

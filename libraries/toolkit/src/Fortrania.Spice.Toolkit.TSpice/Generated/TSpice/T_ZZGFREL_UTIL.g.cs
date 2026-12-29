@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_T_ZZGFREL_UTIL()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(88);
+        byte* __state = _context.Heap.AllocateSavedState(88);
         byte* svfnam = __state + 0;
         Assign(svfnam, 80, __text + 1072 /* " " */, 1);
         _state_T_ZZGFREL_UTIL = __state;

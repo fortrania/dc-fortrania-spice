@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_ZZGFLONG()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(72);
+        byte* __state = _context.Heap.AllocateSavedState(72);
         byte* ops = __state + 0;
         double* y = (double*)(__state + 48);
         Assign(ops, 6, __text + 1712 /* "<" */, 1);

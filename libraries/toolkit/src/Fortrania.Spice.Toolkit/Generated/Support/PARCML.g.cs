@@ -33,7 +33,7 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_PARCML()
     {
-        byte* __state = _stateMemory.Allocate(10264);
+        byte* __state = _context.Heap.AllocateSavedState(10264);
         _state_PARCML = __state;
         return __state;
     }

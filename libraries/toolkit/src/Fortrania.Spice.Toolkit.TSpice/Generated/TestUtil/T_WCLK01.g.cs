@@ -34,7 +34,7 @@ public unsafe partial class TestUtil
     private byte* _load_T_WCLK01()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(8);
+        byte* __state = _context.Heap.AllocateSavedState(8);
         byte* dlchrs = __state + 0;
         Assign(dlchrs, 5, __text + 198416 /* ".:-, " */, 5);
         _state_T_WCLK01 = __state;

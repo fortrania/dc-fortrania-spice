@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_SURFPV()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(4848);
+        byte* __state = _context.Heap.AllocateSavedState(4848);
         byte* descr = __state + 400;
         double* smpa = (double*)(__state + 3640);
         double* smpb = (double*)(__state + 3704);

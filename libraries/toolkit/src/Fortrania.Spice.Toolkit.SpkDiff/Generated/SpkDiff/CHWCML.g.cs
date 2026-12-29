@@ -34,7 +34,7 @@ public unsafe partial class SpkDiffMain
     private byte* _load_CHWCML()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(16843224);
+        byte* __state = _context.Heap.AllocateSavedState(16843224);
         byte* clkeys = __state + 41272;
         Assign(clkeys, 32, __text /* "-b1" */, 3);
         Assign(clkeys + 32, 32, __text + 8 /* "-c1" */, 3);

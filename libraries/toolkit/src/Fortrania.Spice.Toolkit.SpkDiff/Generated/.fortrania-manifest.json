@@ -3,6 +3,7 @@
     "SpkDiff": [
       "CHWCML.g.cs",
       "DR2STR.g.cs",
+      "FortranProject.g.cs",
       "GETSTA.g.cs",
       "LDKLST.g.cs",
       "SPKDIFF.g.cs",

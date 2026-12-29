@@ -33,7 +33,7 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_M2SELC()
     {
-        byte* __state = _stateMemory.Allocate(24);
+        byte* __state = _context.Heap.AllocateSavedState(24);
         _state_M2SELC = __state;
         return __state;
     }

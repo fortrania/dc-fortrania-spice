@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_GFEVNT()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(2724888);
+        byte* __state = _context.Heap.AllocateSavedState(2724888);
         byte* cnames = __state + 560;
         byte* corr = __state + 1120;
         byte* enames = __state + 0;

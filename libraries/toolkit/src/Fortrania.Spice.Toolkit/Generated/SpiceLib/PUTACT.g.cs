@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_PUTACT()
     {
-        byte* __state = _stateMemory.Allocate(8);
+        byte* __state = _context.Heap.AllocateSavedState(8);
         int* savact = (int*)(__state + 0);
         savact[0] = 5;
         _state_PUTACT = __state;

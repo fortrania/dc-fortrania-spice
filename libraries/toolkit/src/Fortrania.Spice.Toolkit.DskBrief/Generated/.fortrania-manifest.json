@@ -11,6 +11,7 @@
       "DSPGAP.g.cs",
       "DskBriefMain.Text.g.cs",
       "DskBriefMain.g.cs",
+      "FortranProject.g.cs",
       "GRPSEG.g.cs",
       "PRCINF.g.cs",
       "SUM02.g.cs",

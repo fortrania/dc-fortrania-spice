@@ -34,7 +34,7 @@ public unsafe partial class DskExpMain
     private byte* _load_DSKEXP()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(768003816);
+        byte* __state = _context.Heap.AllocateSavedState(768003816);
         byte* keys = __state + 2312;
         Assign(keys, 40, __text /* "-dsk" */, 4);
         Assign(keys + 40, 40, __text + 8 /* "-text" */, 5);

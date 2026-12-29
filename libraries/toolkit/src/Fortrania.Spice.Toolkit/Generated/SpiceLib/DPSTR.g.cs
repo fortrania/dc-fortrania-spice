@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_DPSTR()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(472);
+        byte* __state = _context.Heap.AllocateSavedState(472);
         double* power = (double*)(__state + 0);
         double* ipower = (double*)(__state + 144);
         byte* digits = __state + 288;

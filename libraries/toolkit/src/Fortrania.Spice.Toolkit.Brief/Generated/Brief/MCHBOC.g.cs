@@ -33,7 +33,7 @@ public unsafe partial class BriefMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_MCHBOC()
     {
-        byte* __state = _stateMemory.Allocate(8);
+        byte* __state = _context.Heap.AllocateSavedState(8);
         _state_MCHBOC = __state;
         return __state;
     }

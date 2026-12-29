@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZPHSH()
     {
-        byte* __state = _stateMemory.Allocate(552);
+        byte* __state = _context.Heap.AllocateSavedState(552);
         int* first = (int*)(__state + 544);
         int* divisr = (int*)(__state + 4);
         first[0] = 1;

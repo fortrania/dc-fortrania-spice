@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_ETCAL()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(648);
+        byte* __state = _context.Heap.AllocateSavedState(648);
         int* first = (int*)(__state + 496);
         int* extra = (int*)(__state + 504);
         int* dpjan0 = (int*)(__state + 600);

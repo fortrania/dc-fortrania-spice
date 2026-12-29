@@ -27,7 +27,7 @@ public unsafe partial class MkDskMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZWSEG02_base()
     {
-        byte* __state = _stateMemory.Allocate(1904401016);
+        byte* __state = _context.Heap.AllocateSavedState(1904401016);
         _state_ZZWSEG02_base = __state;
         return __state;
     }

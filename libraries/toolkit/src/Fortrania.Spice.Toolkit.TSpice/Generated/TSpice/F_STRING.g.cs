@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_STRING()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(3496);
+        byte* __state = _context.Heap.AllocateSavedState(3496);
         byte* sarray = __state + 16;
         byte* sljust = __state + 120;
         byte* sucase = __state + 224;

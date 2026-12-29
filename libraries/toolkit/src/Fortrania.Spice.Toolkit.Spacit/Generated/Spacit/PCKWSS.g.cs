@@ -34,7 +34,7 @@ public unsafe partial class SpacitMain
     private byte* _load_PCKWSS()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(1176);
+        byte* __state = _context.Heap.AllocateSavedState(1176);
         byte* pcktyp = __state + 848;
         Assign(pcktyp, 80, __text + 904 /* "***Not Used***" */, 14);
         Assign(pcktyp + 80, 80, __text + 920 /* "Fixed Width, Fixed Order Chebyshev Polynomials: Angles" */, 54);

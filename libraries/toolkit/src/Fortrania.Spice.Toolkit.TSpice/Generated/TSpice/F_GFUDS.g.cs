@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_GFUDS()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(1281120);
+        byte* __state = _context.Heap.AllocateSavedState(1281120);
         byte* relats = __state + 40;
         Assign(relats, 36, __text + 1192 /* "=" */, 1);
         Assign(relats + 36, 36, __text + 7688 /* "<" */, 1);

@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_ZZGFILU()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(640);
+        byte* __state = _context.Heap.AllocateSavedState(640);
         byte* angnms = __state + 0;
         Assign(angnms, 50, __text + 207576 /* "PHASE" */, 5);
         Assign(angnms + 50, 50, __text + 207584 /* "INCIDENCE" */, 9);

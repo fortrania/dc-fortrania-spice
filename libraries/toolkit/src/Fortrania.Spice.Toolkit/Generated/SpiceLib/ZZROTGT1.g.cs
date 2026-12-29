@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_ZZROTGT1()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(8);
+        byte* __state = _context.Heap.AllocateSavedState(8);
         byte* versn = __state + 0;
         Assign(versn, 6, __text + 201208 /* "4.0.0" */, 5);
         _state_ZZROTGT1 = __state;

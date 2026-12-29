@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_PUTDEV()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(256);
+        byte* __state = _context.Heap.AllocateSavedState(256);
         byte* savdev = __state + 0;
         Assign(savdev, 255, __text + 54544 /* "SCREEN" */, 6);
         _state_PUTDEV = __state;

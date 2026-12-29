@@ -34,7 +34,7 @@ public unsafe partial class CommntMain
     private byte* _load_COMMNT()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(12392);
+        byte* __state = _context.Heap.AllocateSavedState(12392);
         int* insbln = (int*)(__state + 12376);
         byte* maintl = __state + 1592;
         byte* mainvl = __state + 1816;

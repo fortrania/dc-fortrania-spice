@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZGFPAU()
     {
-        byte* __state = _stateMemory.Allocate(80);
+        byte* __state = _context.Heap.AllocateSavedState(80);
         _state_ZZGFPAU = __state;
         return __state;
     }

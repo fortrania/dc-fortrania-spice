@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_ZZGFOCU()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(1384);
+        byte* __state = _context.Heap.AllocateSavedState(1384);
         byte* svtyps = __state + 1232;
         Assign(svtyps, 7, __text + 86368 /* "ANNULAR" */, 7);
         Assign(svtyps + 7, 7, __text + 86504 /* "ANY" */, 3);

@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_CRDCNV()
     {
-        byte* __state = _stateMemory.Allocate(488);
+        byte* __state = _context.Heap.AllocateSavedState(488);
         double* grid = (double*)(__state + 0);
         int* body = (int*)(__state + 40);
         grid[0] = -1.0;

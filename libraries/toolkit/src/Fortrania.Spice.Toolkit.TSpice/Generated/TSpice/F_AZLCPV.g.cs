@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_AZLCPV()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(264);
+        byte* __state = _context.Heap.AllocateSavedState(264);
         byte* abcorr = __state + 0;
         int* azccw = (int*)(__state + 228);
         int* elplsz = (int*)(__state + 244);

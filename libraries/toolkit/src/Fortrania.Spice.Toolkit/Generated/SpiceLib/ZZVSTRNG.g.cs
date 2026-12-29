@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_ZZVSTRNG()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(80);
+        byte* __state = _context.Heap.AllocateSavedState(80);
         byte* @string = __state + 0;
         byte* myfill = __state + 30;
         Assign(@string, 30, __text + 257936 /* " 0.0000000000000E+00 " */, 21);

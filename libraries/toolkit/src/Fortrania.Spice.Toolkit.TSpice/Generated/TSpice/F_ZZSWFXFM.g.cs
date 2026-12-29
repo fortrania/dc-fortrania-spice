@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_ZZSWFXFM()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(381592);
+        byte* __state = _context.Heap.AllocateSavedState(381592);
         byte* ckfram = __state + 9728;
         byte* ckbase = __state + 9632;
         Assign(ckfram, 32, __text + 595344 /* "CK_-9999" */, 8);

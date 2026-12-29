@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_PRDFRM()
     {
-        byte* __state = _stateMemory.Allocate(25136);
+        byte* __state = _context.Heap.AllocateSavedState(25136);
         _state_F_PRDFRM = __state;
         return __state;
     }

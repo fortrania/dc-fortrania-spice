@@ -26,7 +26,6 @@ namespace Fortrania.Spice.Toolkit.MkSpk;
 public unsafe partial class MkSpkMain : FortranLibrary, IFortranLibrary<MkSpkMain>
 {
     private readonly FortranContext _context;
-    private readonly StateMemory _stateMemory;
     private readonly FortranIOContext _io;
     private readonly StaticLayoutRegion _region;
     private readonly global::Fortrania.Spice.Toolkit.SpiceLib _SpiceLib;
@@ -47,10 +46,12 @@ public unsafe partial class MkSpkMain : FortranLibrary, IFortranLibrary<MkSpkMai
         _SpiceLib = librarySupport.SpiceLib;
         _Support = librarySupport;
         _context = context;
-        _stateMemory = context.StateMemory;
         _io = context.IO;
-        _region = context.StaticLayoutArena.Register("Fortrania.Spice.Toolkit.MkSpk", 6368, 386552, ["Fortrania.Spice.Toolkit"], BufferPlacement.Balanced, hasLargeBuffers: true);
+        _region = context.StaticLayoutArena.Register(this, 6368, 386552);
     }
+
+    /// <inheritdoc/>
+    public override IFortranProject Project => global::Fortrania.Spice.Toolkit.MkSpk.FortranProject.Value;
 
     /// <summary>Gets the library of that class this one calls into, which it was made on.</summary>
     public global::Fortrania.Spice.Toolkit.SpiceLib SpiceLib => _SpiceLib;

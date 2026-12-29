@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_CKMETA()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(3656);
+        byte* __state = _context.Heap.AllocateSavedState(3656);
         byte* @base = __state + 0;
         int* first = (int*)(__state + 3632);
         int* nodata = (int*)(__state + 3644);

@@ -34,7 +34,7 @@ public unsafe partial class SpacitMain
     private byte* _load_SPACIT()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(1280);
+        byte* __state = _context.Heap.AllocateSavedState(1280);
         byte* maintl = __state + 824;
         byte* mainvl = __state + 1088;
         byte* maintx = __state + 848;

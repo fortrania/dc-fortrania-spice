@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZDASNFR()
     {
-        byte* __state = _stateMemory.Allocate(944);
+        byte* __state = _context.Heap.AllocateSavedState(944);
         int* first = (int*)(__state + 940);
         first[0] = 1;
         _state_ZZDASNFR = __state;

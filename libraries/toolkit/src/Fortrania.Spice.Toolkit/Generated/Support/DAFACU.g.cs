@@ -33,7 +33,7 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DAFACU()
     {
-        byte* __state = _stateMemory.Allocate(2000000);
+        byte* __state = _context.Heap.AllocateSavedState(2000000);
         _state_DAFACU = __state;
         return __state;
     }

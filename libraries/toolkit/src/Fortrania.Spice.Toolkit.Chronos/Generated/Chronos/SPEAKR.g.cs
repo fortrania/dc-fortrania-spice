@@ -33,7 +33,7 @@ public unsafe partial class ChronosMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SPEAKR()
     {
-        byte* __state = _stateMemory.Allocate(8);
+        byte* __state = _context.Heap.AllocateSavedState(8);
         _state_SPEAKR = __state;
         return __state;
     }

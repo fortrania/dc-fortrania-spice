@@ -33,7 +33,7 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_NSPPWD()
     {
-        byte* __state = _stateMemory.Allocate(40);
+        byte* __state = _context.Heap.AllocateSavedState(40);
         int* myleft = (int*)(__state + 32);
         int* myrght = (int*)(__state + 36);
         myleft[0] = 1;

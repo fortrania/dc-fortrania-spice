@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZRYTELT()
     {
-        byte* __state = _stateMemory.Allocate(568);
+        byte* __state = _context.Heap.AllocateSavedState(568);
         _state_F_ZZRYTELT = __state;
         return __state;
     }

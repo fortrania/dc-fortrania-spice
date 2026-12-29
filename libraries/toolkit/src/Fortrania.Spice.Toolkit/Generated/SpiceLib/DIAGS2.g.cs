@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DIAGS2()
     {
-        byte* __state = _stateMemory.Allocate(32);
+        byte* __state = _context.Heap.AllocateSavedState(32);
         double* ident = (double*)(__state + 0);
         ident[0] = 1.0;
         ident[3] = 1.0;

@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_PRJP()
     {
-        byte* __state = _stateMemory.Allocate(1048);
+        byte* __state = _context.Heap.AllocateSavedState(1048);
         double* c1 = (double*)(__state + 256);
         double* c2 = (double*)(__state + 264);
         double* c3 = (double*)(__state + 272);

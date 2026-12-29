@@ -34,7 +34,7 @@ public unsafe partial class CommntMain
     private byte* _load_CLCOMM()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(2992);
+        byte* __state = _context.Heap.AllocateSavedState(2992);
         byte* optflg = __state + 2224;
         byte* optnam = __state + 2240;
         Assign(optflg, 2, __text /* "-A" */, 2);

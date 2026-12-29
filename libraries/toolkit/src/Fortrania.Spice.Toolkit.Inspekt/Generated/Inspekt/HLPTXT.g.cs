@@ -33,7 +33,7 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_HLPTXT()
     {
-        byte* __state = _stateMemory.Allocate(245104);
+        byte* __state = _context.Heap.AllocateSavedState(245104);
         int* first = (int*)(__state + 245100);
         first[0] = 1;
         _state_HLPTXT = __state;

@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZSEGBOX()
     {
-        byte* __state = _stateMemory.Allocate(1424);
+        byte* __state = _context.Heap.AllocateSavedState(1424);
         _state_F_ZZSEGBOX = __state;
         return __state;
     }

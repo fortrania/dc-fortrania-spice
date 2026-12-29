@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_ZZSPKFUN()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(392);
+        byte* __state = _context.Heap.AllocateSavedState(392);
         byte* abcorr = __state + 0;
         byte* frames = __state + 232;
         Assign(abcorr, 25, __text + 4184 /* " nOne" */, 5);

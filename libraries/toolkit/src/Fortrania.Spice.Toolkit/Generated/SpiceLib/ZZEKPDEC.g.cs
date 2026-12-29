@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_ZZEKPDEC()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(168);
+        byte* __state = _context.Heap.AllocateSavedState(168);
         byte* attkey = __state + 0;
         int* reqkey = (int*)(__state + 160);
         Assign(attkey, 32, __text + 187680 /* "DATATYPE" */, 8);

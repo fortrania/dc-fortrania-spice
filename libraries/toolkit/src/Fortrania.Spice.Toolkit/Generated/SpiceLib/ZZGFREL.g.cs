@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_ZZGFREL()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(568);
+        byte* __state = _context.Heap.AllocateSavedState(568);
         byte* cnames = __state + 0;
         Assign(cnames, 80, __text + 1712 /* "<" */, 1);
         Assign(cnames + 80, 80, __text + 1704 /* "=" */, 1);

@@ -33,7 +33,7 @@ public unsafe partial class InspektMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_NSPFRP()
     {
-        byte* __state = _stateMemory.Allocate(8);
+        byte* __state = _context.Heap.AllocateSavedState(8);
         int* preset = (int*)(__state + 4);
         preset[0] = 8;
         _state_NSPFRP = __state;

@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_CONVRT()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(1000);
+        byte* __state = _context.Heap.AllocateSavedState(1000);
         int* first = (int*)(__state + 992);
         byte* units = __state + 0;
         double* cnvrtn = (double*)(__state + 496);

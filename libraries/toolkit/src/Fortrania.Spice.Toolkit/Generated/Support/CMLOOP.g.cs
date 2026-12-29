@@ -34,7 +34,7 @@ public unsafe partial class Support
     private byte* _load_CMLOOP()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(6408);
+        byte* __state = _context.Heap.AllocateSavedState(6408);
         byte* spcial = __state + 6392;
         Assign(spcial, 8, __text + 48 /* " " */, 1);
         Assign(spcial + 8, 8, __text + 1304 /* "?" */, 1);

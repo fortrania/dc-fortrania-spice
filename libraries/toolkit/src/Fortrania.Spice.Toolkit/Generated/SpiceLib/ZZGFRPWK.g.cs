@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_ZZGFRPWK()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(136);
+        byte* __state = _context.Heap.AllocateSavedState(136);
         int* check = (int*)(__state + 116);
         byte* finish = __state + 0;
         int* first = (int*)(__state + 132);

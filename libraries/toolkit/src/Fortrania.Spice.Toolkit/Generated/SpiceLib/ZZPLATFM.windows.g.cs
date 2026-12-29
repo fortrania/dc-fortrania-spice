@@ -28,7 +28,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZPLATFM_windows()
     {
-        byte* __state = _stateMemory.Allocate(616);
+        byte* __state = _context.Heap.AllocateSavedState(616);
         int* first = (int*)(__state + 608);
         first[0] = 1;
         _state_ZZPLATFM_windows = __state;

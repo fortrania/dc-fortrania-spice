@@ -33,7 +33,7 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_NATSPK()
     {
-        byte* __state = _stateMemory.Allocate(72);
+        byte* __state = _context.Heap.AllocateSavedState(72);
         double* xvec = (double*)(__state + 0);
         double* yvec = (double*)(__state + 24);
         double* zvec = (double*)(__state + 48);

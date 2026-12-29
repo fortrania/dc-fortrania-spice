@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_AZL()
     {
-        byte* __state = _stateMemory.Allocate(3560);
+        byte* __state = _context.Heap.AllocateSavedState(3560);
         double* e3 = (double*)(__state + 2128);
         double* rectan = (double*)(__state + 2584);
         int* azccw = (int*)(__state + 3524);

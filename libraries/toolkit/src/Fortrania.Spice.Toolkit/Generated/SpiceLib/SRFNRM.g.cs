@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_SRFNRM()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(1072);
+        byte* __state = _context.Heap.AllocateSavedState(1072);
         int* first = (int*)(__state + 928);
         byte* prvmth = __state + 0;
         first[0] = 1;

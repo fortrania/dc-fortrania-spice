@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_GFSUBC()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(104);
+        byte* __state = _context.Heap.AllocateSavedState(104);
         byte* dref = __state + 0;
         Assign(dref, 80, __text + 488 /* " " */, 1);
         _state_GFSUBC = __state;

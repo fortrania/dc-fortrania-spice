@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_INTTXT()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(264);
+        byte* __state = _context.Heap.AllocateSavedState(264);
         byte* tens = __state + 176;
         byte* number = __state + 0;
         Assign(tens, 9, __text + 74896 /* "TEN" */, 3);

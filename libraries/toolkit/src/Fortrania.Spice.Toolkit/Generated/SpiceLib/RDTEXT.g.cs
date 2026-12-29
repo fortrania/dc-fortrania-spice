@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_RDTEXT()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(656);
+        byte* __state = _context.Heap.AllocateSavedState(656);
         byte* lstfil = __state + 0;
         Assign(lstfil, 255, __text + 488 /* " " */, 1);
         _state_RDTEXT = __state;

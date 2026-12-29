@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_FRAMEX()
     {
-        byte* __state = _stateMemory.Allocate(541592);
+        byte* __state = _context.Heap.AllocateSavedState(541592);
         int* first = (int*)(__state + 11616);
         first[0] = 1;
         _state_FRAMEX = __state;

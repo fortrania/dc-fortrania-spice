@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_LJUCRS()
     {
-        byte* __state = _stateMemory.Allocate(16);
+        byte* __state = _context.Heap.AllocateSavedState(16);
         int* first = (int*)(__state + 12);
         first[0] = 1;
         _state_LJUCRS = __state;

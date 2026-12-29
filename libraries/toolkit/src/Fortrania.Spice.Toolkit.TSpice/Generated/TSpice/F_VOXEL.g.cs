@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_VOXEL()
     {
-        byte* __state = _stateMemory.Allocate(264);
+        byte* __state = _context.Heap.AllocateSavedState(264);
         _state_F_VOXEL = __state;
         return __state;
     }

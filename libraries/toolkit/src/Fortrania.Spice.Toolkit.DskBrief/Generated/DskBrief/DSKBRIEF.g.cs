@@ -34,7 +34,7 @@ public unsafe partial class DskBriefMain
     private byte* _load_DSKBRIEF()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(12999856);
+        byte* __state = _context.Heap.AllocateSavedState(12999856);
         byte* optlst = __state + 1357976;
         Assign(optlst, 32, __text + 688 /* "-h" */, 2);
         Assign(optlst + 32, 32, __text + 696 /* "-v" */, 2);

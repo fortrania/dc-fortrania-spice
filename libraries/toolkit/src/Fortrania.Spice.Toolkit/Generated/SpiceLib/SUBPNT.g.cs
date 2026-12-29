@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_SUBPNT()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(1136);
+        byte* __state = _context.Heap.AllocateSavedState(1136);
         int* first = (int*)(__state + 940);
         int* near = (int*)(__state + 944);
         byte* prvcor = __state + 0;

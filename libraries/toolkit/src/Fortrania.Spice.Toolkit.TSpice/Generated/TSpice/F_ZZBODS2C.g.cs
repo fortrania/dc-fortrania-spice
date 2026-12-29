@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZBODS2C()
     {
-        byte* __state = _stateMemory.Allocate(96);
+        byte* __state = _context.Heap.AllocateSavedState(96);
         double* bounds1 = (double*)(__state + 48);
         double* bounds2 = (double*)(__state + 72);
         double* bsight1 = (double*)(__state + 0);

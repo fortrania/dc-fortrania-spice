@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_ERRACT()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(40);
+        byte* __state = _context.Heap.AllocateSavedState(40);
         byte* actns = __state + 0;
         Assign(actns, 7, __text + 54136 /* "ABORT  " */, 7);
         Assign(actns + 7, 7, __text + 54144 /* "REPORT " */, 7);

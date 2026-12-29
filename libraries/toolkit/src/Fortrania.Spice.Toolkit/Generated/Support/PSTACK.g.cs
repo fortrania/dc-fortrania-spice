@@ -33,7 +33,7 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_PSTACK()
     {
-        byte* __state = _stateMemory.Allocate(53016);
+        byte* __state = _context.Heap.AllocateSavedState(53016);
         int* currnt = (int*)(__state + 52964);
         int* first = (int*)(__state + 53012);
         currnt[0] = 1;

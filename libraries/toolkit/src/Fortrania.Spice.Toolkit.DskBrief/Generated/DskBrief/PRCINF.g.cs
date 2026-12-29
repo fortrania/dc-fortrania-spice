@@ -33,7 +33,7 @@ public unsafe partial class DskBriefMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_PRCINF()
     {
-        byte* __state = _stateMemory.Allocate(11048);
+        byte* __state = _context.Heap.AllocateSavedState(11048);
         int* first = (int*)(__state + 11040);
         first[0] = 1;
         _state_PRCINF = __state;

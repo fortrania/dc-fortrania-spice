@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_DYN01()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(3320);
+        byte* __state = _context.Heap.AllocateSavedState(3320);
         byte* abcorr = __state + 0;
         int* abpair = (int*)(__state + 3176);
         byte* axdef = __state + 488;

@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_DAS()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(56);
+        byte* __state = _context.Heap.AllocateSavedState(56);
         byte* ftype = __state + 0;
         int* ncall = (int*)(__state + 4);
         int* ncomr = (int*)(__state + 8);

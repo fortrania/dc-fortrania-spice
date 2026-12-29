@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SCDECD()
     {
-        byte* __state = _stateMemory.Allocate(239976);
+        byte* __state = _context.Heap.AllocateSavedState(239976);
         _state_SCDECD = __state;
         return __state;
     }

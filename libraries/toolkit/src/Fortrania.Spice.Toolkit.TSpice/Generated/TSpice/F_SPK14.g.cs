@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_SPK14()
     {
-        byte* __state = _stateMemory.Allocate(1536768);
+        byte* __state = _context.Heap.AllocateSavedState(1536768);
         double* dscepc = (double*)(__state + 1536360);
         double* chbr14 = (double*)(__state + 80976);
         dscepc[0] = 100.0;

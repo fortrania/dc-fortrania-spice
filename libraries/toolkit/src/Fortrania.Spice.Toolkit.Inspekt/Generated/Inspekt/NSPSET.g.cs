@@ -34,7 +34,7 @@ public unsafe partial class InspektMain
     private byte* _load_NSPSET()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(9624);
+        byte* __state = _context.Heap.AllocateSavedState(9624);
         int* first = (int*)(__state + 9616);
         byte* synval = __state + 2688;
         byte* fmt = __state + 7488;

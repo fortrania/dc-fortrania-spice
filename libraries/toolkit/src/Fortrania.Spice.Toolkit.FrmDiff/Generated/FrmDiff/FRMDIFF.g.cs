@@ -33,7 +33,7 @@ public unsafe partial class FrmDiffMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_FRMDIFF()
     {
-        byte* __state = _stateMemory.Allocate(128052568);
+        byte* __state = _context.Heap.AllocateSavedState(128052568);
         _state_FRMDIFF = __state;
         return __state;
     }

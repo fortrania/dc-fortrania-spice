@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_SC01()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(2567152);
+        byte* __state = _context.Heap.AllocateSavedState(2567152);
         byte* bvlmsg = __state + 1624;
         byte* del = __state + 2244;
         int* pass1 = (int*)(__state + 2567136);

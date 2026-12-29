@@ -3,6 +3,7 @@
     "Spacit": [
       "CKGSS.g.cs",
       "CKWSS.g.cs",
+      "FortranProject.g.cs",
       "GETCHR.g.cs",
       "GETINT.g.cs",
       "PCKGSS.g.cs",

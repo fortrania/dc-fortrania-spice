@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_SCPS01()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(1064);
+        byte* __state = _context.Heap.AllocateSavedState(1064);
         byte* namlst = __state + 544;
         Assign(namlst, 60, __text + 99776 /* "SCLK01_N_FIELDS" */, 15);
         Assign(namlst + 60, 60, __text + 99792 /* "SCLK01_OFFSETS" */, 14);

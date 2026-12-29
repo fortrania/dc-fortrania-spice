@@ -4,6 +4,7 @@
       "DSKEXP.g.cs",
       "DskExpMain.Text.g.cs",
       "DskExpMain.g.cs",
+      "FortranProject.g.cs",
       "USAGE.g.cs"
     ]
   }

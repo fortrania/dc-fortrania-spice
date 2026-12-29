@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZRAYBOX()
     {
-        byte* __state = _stateMemory.Allocate(720);
+        byte* __state = _context.Heap.AllocateSavedState(720);
         int* next = (int*)(__state + 680);
         next[0] = 2;
         next[1] = 3;

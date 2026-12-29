@@ -33,7 +33,7 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_M2NUMB()
     {
-        byte* __state = _stateMemory.Allocate(112);
+        byte* __state = _context.Heap.AllocateSavedState(112);
         _state_M2NUMB = __state;
         return __state;
     }

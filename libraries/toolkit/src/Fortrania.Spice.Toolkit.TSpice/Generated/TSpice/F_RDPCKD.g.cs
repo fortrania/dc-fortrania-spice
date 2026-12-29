@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_RDPCKD()
     {
-        byte* __state = _stateMemory.Allocate(60552);
+        byte* __state = _context.Heap.AllocateSavedState(60552);
         _state_F_RDPCKD = __state;
         return __state;
     }

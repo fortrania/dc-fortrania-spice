@@ -1,6 +1,7 @@
 {
   "sources": {
     "Simple": [
+      "FortranProject.g.cs",
       "SIMPLE.g.cs",
       "SimpleMain.Text.g.cs",
       "SimpleMain.g.cs"

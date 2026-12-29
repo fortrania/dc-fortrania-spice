@@ -33,7 +33,7 @@ public unsafe partial class CKBriefMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_CKBRIEF()
     {
-        byte* __state = _stateMemory.Allocate(132170144);
+        byte* __state = _context.Heap.AllocateSavedState(132170144);
         _state_CKBRIEF = __state;
         return __state;
     }

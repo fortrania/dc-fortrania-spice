@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_TIMOUT()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(7296);
+        byte* __state = _context.Heap.AllocateSavedState(7296);
         byte* months = __state + 6984;
         int* mlen = (int*)(__state + 7116);
         byte* wkdays = __state + 7168;

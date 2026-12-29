@@ -33,7 +33,7 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_TSTLIP()
     {
-        byte* __state = _stateMemory.Allocate(2496);
+        byte* __state = _context.Heap.AllocateSavedState(2496);
         _state_TSTLIP = __state;
         return __state;
     }

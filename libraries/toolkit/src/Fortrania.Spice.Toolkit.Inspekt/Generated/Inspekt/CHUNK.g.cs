@@ -34,7 +34,7 @@ public unsafe partial class InspektMain
     private byte* _load_CHUNK()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(768);
+        byte* __state = _context.Heap.AllocateSavedState(768);
         byte* terms = __state + 0;
         Assign(terms, 32, __text + 48 /* "|endliteral    " */, 15);
         Assign(terms + 32, 32, __text + 64 /* "!endliteral    " */, 15);

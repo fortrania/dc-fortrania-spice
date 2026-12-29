@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_DYN04()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(1512);
+        byte* __state = _context.Heap.AllocateSavedState(1512);
         int* axeseq = (int*)(__state + 1448);
         byte* basefr = __state + 0;
         byte* cofstr = __state + 96;

@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_ZZFRMGT1()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(304);
+        byte* __state = _context.Heap.AllocateSavedState(304);
         int* pass1 = (int*)(__state + 296);
         byte* versn = __state + 0;
         pass1[0] = 1;

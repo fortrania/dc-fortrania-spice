@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_ZZSPIN()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(64);
+        byte* __state = _context.Heap.AllocateSavedState(64);
         byte* svshap = __state + 0;
         Assign(svshap, 32, __text + 70240 /* "POINT" */, 5);
         Assign(svshap + 32, 32, __text + 212448 /* "SPHERE" */, 6);

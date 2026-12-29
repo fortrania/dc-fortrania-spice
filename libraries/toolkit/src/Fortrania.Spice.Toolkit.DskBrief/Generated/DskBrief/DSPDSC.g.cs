@@ -34,7 +34,7 @@ public unsafe partial class DskBriefMain
     private byte* _load_DSPDSC()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(320);
+        byte* __state = _context.Heap.AllocateSavedState(320);
         byte* typlst = __state + 0;
         Assign(typlst, 80, __text + 2088 /* "<Not implemented>" */, 17);
         Assign(typlst + 80, 80, __text + 2112 /* "Shape model using triangular plates" */, 35);

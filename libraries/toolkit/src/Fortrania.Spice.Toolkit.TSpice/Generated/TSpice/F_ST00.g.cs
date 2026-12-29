@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_ST00()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(888);
+        byte* __state = _context.Heap.AllocateSavedState(888);
         byte* datarr = __state + 64;
         byte* xarray = __state + 280;
         int* xploc = (int*)(__state + 844);

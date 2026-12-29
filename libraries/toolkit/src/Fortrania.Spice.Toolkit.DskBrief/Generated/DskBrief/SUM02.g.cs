@@ -33,7 +33,7 @@ public unsafe partial class DskBriefMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SUM02()
     {
-        byte* __state = _stateMemory.Allocate(8);
+        byte* __state = _context.Heap.AllocateSavedState(8);
         byte* coord = __state + 0;
         *coord = (byte)'X';
         *(coord + 1) = (byte)'Y';

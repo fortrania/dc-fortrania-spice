@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_LS()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(48);
+        byte* __state = _context.Heap.AllocateSavedState(48);
         byte* abcorr = __state + 0;
         Assign(abcorr, 15, __text + 5248 /* "NONE" */, 4);
         Assign(abcorr + 15, 15, __text + 141624 /* "LT" */, 2);

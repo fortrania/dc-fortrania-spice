@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_EKBSEG()
     {
-        byte* __state = _stateMemory.Allocate(2080);
+        byte* __state = _context.Heap.AllocateSavedState(2080);
         int* first = (int*)(__state + 2072);
         first[0] = 1;
         _state_EKBSEG = __state;

@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_TANGPT()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(304);
+        byte* __state = _context.Heap.AllocateSavedState(304);
         int* first = (int*)(__state + 24);
         byte* prvcor = __state + 0;
         byte* prvloc = __state + 8;

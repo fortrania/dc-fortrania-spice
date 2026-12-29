@@ -34,7 +34,7 @@ public unsafe partial class Support
     private byte* _load_UNITP()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(152);
+        byte* __state = _context.Heap.AllocateSavedState(152);
         int* first = (int*)(__state + 144);
         int* nop = (int*)(__state + 32);
         byte* op = __state + 0;

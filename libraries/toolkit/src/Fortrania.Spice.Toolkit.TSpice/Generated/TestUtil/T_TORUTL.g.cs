@@ -33,7 +33,7 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_T_TORUTL()
     {
-        byte* __state = _stateMemory.Allocate(80);
+        byte* __state = _context.Heap.AllocateSavedState(80);
         double* savr = (double*)(__state + 24);
         savr[0] = -1.0;
         _state_T_TORUTL = __state;

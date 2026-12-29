@@ -33,7 +33,7 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_T_PCK11()
     {
-        byte* __state = _stateMemory.Allocate(274400);
+        byte* __state = _context.Heap.AllocateSavedState(274400);
         _state_T_PCK11 = __state;
         return __state;
     }

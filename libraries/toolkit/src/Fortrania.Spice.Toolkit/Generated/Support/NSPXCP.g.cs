@@ -34,7 +34,7 @@ public unsafe partial class Support
     private byte* _load_NSPXCP()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(416);
+        byte* __state = _context.Heap.AllocateSavedState(416);
         byte* lstyle = __state + 0;
         byte* sstyle = __state + 128;
         Assign(lstyle, 128, __text + 52128 /* "LEFT 1 RIGHT 78" */, 15);

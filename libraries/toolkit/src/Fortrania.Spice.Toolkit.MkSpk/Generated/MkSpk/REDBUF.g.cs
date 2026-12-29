@@ -33,7 +33,7 @@ public unsafe partial class MkSpkMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_REDBUF()
     {
-        byte* __state = _stateMemory.Allocate(8);
+        byte* __state = _context.Heap.AllocateSavedState(8);
         _state_REDBUF = __state;
         return __state;
     }

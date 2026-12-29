@@ -8,6 +8,7 @@
       "DISPLY.g.cs",
       "DISTIM.g.cs",
       "FILTEM.g.cs",
+      "FortranProject.g.cs",
       "GETNAM.g.cs",
       "INC.g.cs",
       "MAKNAM.g.cs",

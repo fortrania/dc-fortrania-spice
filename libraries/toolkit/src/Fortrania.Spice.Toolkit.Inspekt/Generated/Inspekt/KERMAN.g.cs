@@ -34,7 +34,7 @@ public unsafe partial class InspektMain
     private byte* _load_KERMAN()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(60616);
+        byte* __state = _context.Heap.AllocateSavedState(60616);
         int* first = (int*)(__state + 1064);
         byte* synval = __state + 344;
         first[0] = 1;

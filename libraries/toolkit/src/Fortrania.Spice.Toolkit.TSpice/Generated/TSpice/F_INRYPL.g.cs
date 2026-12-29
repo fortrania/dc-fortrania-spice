@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_INRYPL()
     {
-        byte* __state = _stateMemory.Allocate(1192);
+        byte* __state = _context.Heap.AllocateSavedState(1192);
         double* plnorm = (double*)(__state + 616);
         double* vertex = (double*)(__state + 880);
         double* dir = (double*)(__state + 0);

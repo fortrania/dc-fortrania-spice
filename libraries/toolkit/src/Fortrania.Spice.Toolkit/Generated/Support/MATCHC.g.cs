@@ -33,7 +33,7 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_MATCHC()
     {
-        byte* __state = _stateMemory.Allocate(2208);
+        byte* __state = _context.Heap.AllocateSavedState(2208);
         int* first = (int*)(__state + 2204);
         int* uvalue = (int*)(__state + 804);
         first[0] = 1;

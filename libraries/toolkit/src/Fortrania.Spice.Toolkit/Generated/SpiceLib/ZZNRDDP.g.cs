@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZNRDDP()
     {
-        byte* __state = _stateMemory.Allocate(1744);
+        byte* __state = _context.Heap.AllocateSavedState(1744);
         _state_ZZNRDDP = __state;
         return __state;
     }

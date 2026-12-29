@@ -34,7 +34,7 @@ public unsafe partial class Support
     private byte* _load_CONVRT_3()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(4712);
+        byte* __state = _context.Heap.AllocateSavedState(4712);
         double* dim = (double*)(__state + 24);
         int* first = (int*)(__state + 4696);
         int* nop = (int*)(__state + 4564);

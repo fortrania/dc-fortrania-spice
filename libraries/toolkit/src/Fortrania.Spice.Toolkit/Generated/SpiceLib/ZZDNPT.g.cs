@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZDNPT()
     {
-        byte* __state = _stateMemory.Allocate(144);
+        byte* __state = _context.Heap.AllocateSavedState(144);
         double* gradm = (double*)(__state + 0);
         double* m = (double*)(__state + 72);
         gradm[0] = 1.0;

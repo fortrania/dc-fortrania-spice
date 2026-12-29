@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_DSKTOL()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(112);
+        byte* __state = _context.Heap.AllocateSavedState(112);
         double* dppars = (double*)(__state + 40);
         int* isfixd = (int*)(__state + 88);
         byte* names = __state + 0;

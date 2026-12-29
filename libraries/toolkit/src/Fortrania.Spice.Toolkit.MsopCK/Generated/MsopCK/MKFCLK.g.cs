@@ -33,7 +33,7 @@ public unsafe partial class MsopCKMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_MKFCLK()
     {
-        byte* __state = _stateMemory.Allocate(2856);
+        byte* __state = _context.Heap.AllocateSavedState(2856);
         _state_MKFCLK = __state;
         return __state;
     }

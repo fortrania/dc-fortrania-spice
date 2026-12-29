@@ -34,7 +34,7 @@ public unsafe partial class FrmDiffMain
     private byte* _load_CHWCML()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(32049224);
+        byte* __state = _context.Heap.AllocateSavedState(32049224);
         byte* clkeys = __state + 41000;
         Assign(clkeys, 32, __text /* "-k" */, 2);
         Assign(clkeys + 32, 32, __text + 8 /* "-t1" */, 3);

@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZHULLAX()
     {
-        byte* __state = _stateMemory.Allocate(240424);
+        byte* __state = _context.Heap.AllocateSavedState(240424);
         _state_F_ZZHULLAX = __state;
         return __state;
     }

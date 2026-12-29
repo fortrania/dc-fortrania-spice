@@ -34,7 +34,7 @@ public unsafe partial class Support
     private byte* _load_M2DIAG()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(136);
+        byte* __state = _context.Heap.AllocateSavedState(136);
         byte* fill = __state + 16;
         int* pad = (int*)(__state + 96);
         byte* bmark = __state + 120;

@@ -33,7 +33,7 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ISON()
     {
-        byte* __state = _stateMemory.Allocate(7208);
+        byte* __state = _context.Heap.AllocateSavedState(7208);
         int* ovflow = (int*)(__state + 6400);
         ovflow[0] = 200;
         _state_ISON = __state;

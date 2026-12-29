@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_PROP2B()
     {
-        byte* __state = _stateMemory.Allocate(776);
+        byte* __state = _context.Heap.AllocateSavedState(776);
         int* newest = (int*)(__state + 680);
         newest[0] = 1;
         newest[1] = 2;

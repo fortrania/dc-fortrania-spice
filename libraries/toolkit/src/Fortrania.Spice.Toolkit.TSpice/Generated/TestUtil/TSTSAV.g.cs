@@ -34,7 +34,7 @@ public unsafe partial class TestUtil
     private byte* _load_TSTSAV()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(496);
+        byte* __state = _context.Heap.AllocateSavedState(496);
         byte* myver = __state + 0;
         byte* myenv = __state + 80;
         byte* mytime = __state + 160;

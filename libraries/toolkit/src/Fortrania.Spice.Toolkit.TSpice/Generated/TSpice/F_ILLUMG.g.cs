@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_ILLUMG()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(5816);
+        byte* __state = _context.Heap.AllocateSavedState(5816);
         byte* abcs = __state + 0;
         byte* srcs = __state + 2832;
         byte* refs = __state + 2768;

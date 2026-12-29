@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_ET2UTC()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(456);
+        byte* __state = _context.Heap.AllocateSavedState(456);
         byte* mthnam = __state + 417;
         Assign(mthnam, 3, __text + 55768 /* "JAN" */, 3);
         Assign(mthnam + 3, 3, __text + 55776 /* "FEB" */, 3);

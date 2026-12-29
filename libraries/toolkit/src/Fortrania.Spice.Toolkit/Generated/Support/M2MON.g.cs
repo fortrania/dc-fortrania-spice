@@ -34,7 +34,7 @@ public unsafe partial class Support
     private byte* _load_M2MON()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(184);
+        byte* __state = _context.Heap.AllocateSavedState(184);
         byte* @short = __state + 18;
         byte* months = __state + 56;
         Assign(@short, 3, __text + 4904 /* "APR" */, 3);

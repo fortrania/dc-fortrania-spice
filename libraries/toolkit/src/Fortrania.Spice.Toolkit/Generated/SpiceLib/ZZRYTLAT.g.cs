@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZRYTLAT()
     {
-        byte* __state = _stateMemory.Allocate(48);
+        byte* __state = _context.Heap.AllocateSavedState(48);
         double* z = (double*)(__state + 24);
         z[2] = 1.0;
         _state_ZZRYTLAT = __state;

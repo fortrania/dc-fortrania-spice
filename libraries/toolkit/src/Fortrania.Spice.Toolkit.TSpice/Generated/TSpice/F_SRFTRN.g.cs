@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_SRFTRN()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(440752);
+        byte* __state = _context.Heap.AllocateSavedState(440752);
         byte* bodlst = __state + 0;
         Assign(bodlst, 36, __text + 136856 /* "Mars" */, 4);
         Assign(bodlst + 36, 36, __text + 368768 /* "Phobos" */, 6);

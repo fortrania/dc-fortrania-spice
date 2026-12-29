@@ -33,7 +33,7 @@ public unsafe partial class Support
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_TRNLAT()
     {
-        byte* __state = _stateMemory.Allocate(45848);
+        byte* __state = _context.Heap.AllocateSavedState(45848);
         int* first = (int*)(__state + 45844);
         first[0] = 1;
         _state_TRNLAT = __state;

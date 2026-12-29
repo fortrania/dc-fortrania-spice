@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_EDTERM()
     {
-        byte* __state = _stateMemory.Allocate(216);
+        byte* __state = _context.Heap.AllocateSavedState(216);
         int* first = (int*)(__state + 164);
         first[0] = 1;
         _state_EDTERM = __state;

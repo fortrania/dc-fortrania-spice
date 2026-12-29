@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_DASCUD()
     {
-        byte* __state = _stateMemory.Allocate(40);
+        byte* __state = _context.Heap.AllocateSavedState(40);
         int* rngmax = (int*)(__state + 0);
         int* rngmin = (int*)(__state + 12);
         int* sizes = (int*)(__state + 24);

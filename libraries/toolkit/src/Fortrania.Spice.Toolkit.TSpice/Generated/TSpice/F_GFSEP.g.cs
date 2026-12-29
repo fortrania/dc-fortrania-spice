@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_GFSEP()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(562200);
+        byte* __state = _context.Heap.AllocateSavedState(562200);
         byte* corr = __state + 80;
         byte* shapes = __state + 800;
         Assign(corr, 80, __text + 5248 /* "NONE" */, 4);

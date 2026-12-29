@@ -34,7 +34,7 @@ public unsafe partial class SpacitMain
     private byte* _load_CKWSS()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(1680);
+        byte* __state = _context.Heap.AllocateSavedState(1680);
         byte* cktyp = __state + 32;
         byte* pvstat = __state + 1488;
         Assign(cktyp, 80, __text + 8 /* "Discrete Pointing" */, 17);

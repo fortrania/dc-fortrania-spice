@@ -34,7 +34,7 @@ public unsafe partial class SpacitMain
     private byte* _load_SPKWSS()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(1680);
+        byte* __state = _context.Heap.AllocateSavedState(1680);
         byte* spktyp = __state + 0;
         Assign(spktyp, 80, __text + 4160 /* "Modified Difference Array" */, 25);
         Assign(spktyp + 80, 80, __text + 4192 /* "Fixed Width, Fixed Order Chebyshev Polynomials: Pos" */, 51);

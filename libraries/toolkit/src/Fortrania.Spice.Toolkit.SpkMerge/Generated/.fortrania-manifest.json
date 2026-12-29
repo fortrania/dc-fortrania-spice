@@ -2,6 +2,7 @@
   "sources": {
     "SpkMerge": [
       "CPARSE.g.cs",
+      "FortranProject.g.cs",
       "RDCMD.g.cs",
       "SPKMERGE.g.cs",
       "SpkMergeMain.Text.g.cs",

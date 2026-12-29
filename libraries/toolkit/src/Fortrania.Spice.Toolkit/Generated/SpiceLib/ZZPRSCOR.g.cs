@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_ZZPRSCOR()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(440);
+        byte* __state = _context.Heap.AllocateSavedState(440);
         byte* corlst = __state + 0;
         int* lt = (int*)(__state + 200);
         int* conv = (int*)(__state + 76);

@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_SUBSLR()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(6376);
+        byte* __state = _context.Heap.AllocateSavedState(6376);
         byte* abcs = __state + 0;
         byte* refs = __state + 4704;
         byte* obsnms = __state + 4640;

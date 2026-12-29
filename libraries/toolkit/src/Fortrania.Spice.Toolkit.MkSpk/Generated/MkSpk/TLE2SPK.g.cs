@@ -33,7 +33,7 @@ public unsafe partial class MkSpkMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_TLE2SPK()
     {
-        byte* __state = _stateMemory.Allocate(5003176);
+        byte* __state = _context.Heap.AllocateSavedState(5003176);
         _state_TLE2SPK = __state;
         return __state;
     }

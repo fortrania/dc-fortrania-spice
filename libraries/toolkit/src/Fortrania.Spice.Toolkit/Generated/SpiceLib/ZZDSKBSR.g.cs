@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_ZZDSKBSR()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(2402144);
+        byte* __state = _context.Heap.AllocateSavedState(2402144);
         int* pass1 = (int*)(__state + 2402140);
         byte* status = __state + 2402080;
         pass1[0] = 1;

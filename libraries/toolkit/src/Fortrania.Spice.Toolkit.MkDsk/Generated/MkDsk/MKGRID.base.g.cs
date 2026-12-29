@@ -28,7 +28,7 @@ public unsafe partial class MkDskMain
     private byte* _load_MKGRID_base()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(64);
+        byte* __state = _context.Heap.AllocateSavedState(64);
         byte* sysnms = __state + 0;
         Assign(sysnms, 15, __text + 696 /* "Latitudinal" */, 11);
         Assign(sysnms + 15, 15, __text + 712 /* "Cylindrical" */, 11);

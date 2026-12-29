@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_ZZNOFCON()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(6880);
+        byte* __state = _context.Heap.AllocateSavedState(6880);
         byte* bases = __state + 0;
         byte* frames = __state + 160;
         Assign(bases, 32, __text /* "J2000" */, 5);

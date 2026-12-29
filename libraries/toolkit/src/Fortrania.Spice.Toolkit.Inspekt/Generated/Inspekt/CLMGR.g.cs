@@ -34,7 +34,7 @@ public unsafe partial class InspektMain
     private byte* _load_CLMGR()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(433592);
+        byte* __state = _context.Heap.AllocateSavedState(433592);
         int* first = (int*)(__state + 433428);
         int* unprep = (int*)(__state + 433432);
         byte* pvalue = __state + 232912;

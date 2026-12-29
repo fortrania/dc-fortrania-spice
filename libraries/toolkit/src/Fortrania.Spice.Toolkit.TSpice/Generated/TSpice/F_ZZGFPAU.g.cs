@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_ZZGFPAU()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(696);
+        byte* __state = _context.Heap.AllocateSavedState(696);
         byte* rcorr = __state + 0;
         byte* xcorr = __state + 25;
         byte* target = __state + 48;

@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_PCKBSR()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(3297784);
+        byte* __state = _context.Heap.AllocateSavedState(3297784);
         byte* pcks = __state + 1275072;
         int* nseg = (int*)(__state + 3297728);
         Assign(pcks, 255, __text + 264992 /* "sfs1.bpc" */, 8);

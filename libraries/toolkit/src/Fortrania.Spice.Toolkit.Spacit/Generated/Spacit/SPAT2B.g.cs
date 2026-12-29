@@ -34,7 +34,7 @@ public unsafe partial class SpacitMain
     private byte* _load_SPAT2B()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(920);
+        byte* __state = _context.Heap.AllocateSavedState(920);
         byte* messag = __state + 400;
         Assign(messag, 255, __text + 3680 /* "Converting from transfer file to binary file." */, 45);
         _state_SPAT2B = __state;

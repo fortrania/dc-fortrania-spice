@@ -26,7 +26,6 @@ namespace Fortrania.Spice.Toolkit.Cookbook.Tictoc;
 public unsafe partial class TictocMain : FortranLibrary, IFortranLibrary<TictocMain>
 {
     private readonly FortranContext _context;
-    private readonly StateMemory _stateMemory;
     private readonly FortranIOContext _io;
     private readonly StaticLayoutRegion _region;
     private readonly global::Fortrania.Spice.Toolkit.SpiceLib _SpiceLib;
@@ -45,10 +44,12 @@ public unsafe partial class TictocMain : FortranLibrary, IFortranLibrary<TictocM
         var context = Context;
         _SpiceLib = librarySpiceLib;
         _context = context;
-        _stateMemory = context.StateMemory;
         _io = context.IO;
-        _region = context.StaticLayoutArena.Register("Fortrania.Spice.Toolkit.Cookbook.Tictoc", 72, 380256, ["Fortrania.Spice.Toolkit"], BufferPlacement.Balanced, hasLargeBuffers: false);
+        _region = context.StaticLayoutArena.Register(this, 72, 380256);
     }
+
+    /// <inheritdoc/>
+    public override IFortranProject Project => global::Fortrania.Spice.Toolkit.Cookbook.Tictoc.FortranProject.Value;
 
     /// <summary>Gets the library of that class this one calls into, which it was made on.</summary>
     public global::Fortrania.Spice.Toolkit.SpiceLib SpiceLib => _SpiceLib;

@@ -33,7 +33,7 @@ public unsafe partial class TestUtil
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_T_WRDSK2()
     {
-        byte* __state = _stateMemory.Allocate(240800512);
+        byte* __state = _context.Heap.AllocateSavedState(240800512);
         int* small1 = (int*)(__state + 240800508);
         small1[0] = 1;
         _state_T_WRDSK2 = __state;

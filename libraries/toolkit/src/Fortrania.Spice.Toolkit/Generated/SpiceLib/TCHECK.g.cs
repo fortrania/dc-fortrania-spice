@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_TCHECK()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(544);
+        byte* __state = _context.Heap.AllocateSavedState(544);
         double* dinmon = (double*)(__state + 352);
         byte* mnames = __state + 200;
         byte* cname = __state + 322;

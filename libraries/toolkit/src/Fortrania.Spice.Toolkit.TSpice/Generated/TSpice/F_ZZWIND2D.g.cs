@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZWIND2D()
     {
-        byte* __state = _stateMemory.Allocate(160120);
+        byte* __state = _context.Heap.AllocateSavedState(160120);
         _state_F_ZZWIND2D = __state;
         return __state;
     }

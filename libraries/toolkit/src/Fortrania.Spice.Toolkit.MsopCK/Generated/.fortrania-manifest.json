@@ -1,6 +1,7 @@
 {
   "sources": {
     "MsopCK": [
+      "FortranProject.g.cs",
       "LINROT_M.g.cs",
       "MKFCLK.g.cs",
       "MSOPCK.g.cs",

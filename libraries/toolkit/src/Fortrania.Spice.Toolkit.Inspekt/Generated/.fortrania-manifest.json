@@ -10,6 +10,7 @@
       "FMTDP.g.cs",
       "FMTINT.g.cs",
       "FMTTIM.g.cs",
+      "FortranProject.g.cs",
       "HLPMEN.g.cs",
       "HLPTXT.g.cs",
       "INSPEKT.base.g.cs",

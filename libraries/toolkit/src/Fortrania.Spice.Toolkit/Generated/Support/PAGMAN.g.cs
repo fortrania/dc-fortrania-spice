@@ -34,7 +34,7 @@ public unsafe partial class Support
     private byte* _load_PAGMAN()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(9920);
+        byte* __state = _context.Heap.AllocateSavedState(9920);
         int* pagesz = (int*)(__state + 9772);
         int* pagewd = (int*)(__state + 9776);
         int* freq = (int*)(__state + 9792);

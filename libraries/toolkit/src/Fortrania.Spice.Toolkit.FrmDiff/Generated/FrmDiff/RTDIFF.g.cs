@@ -33,7 +33,7 @@ public unsafe partial class FrmDiffMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_RTDIFF()
     {
-        byte* __state = _stateMemory.Allocate(36544);
+        byte* __state = _context.Heap.AllocateSavedState(36544);
         byte* axisnm = __state + 3168;
         *axisnm = (byte)'X';
         *(axisnm + 1) = (byte)'Y';

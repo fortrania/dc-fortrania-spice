@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_ZZEKREQI()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(576);
+        byte* __state = _context.Heap.AllocateSavedState(576);
         byte* namlst = __state + 0;
         int* namidx = (int*)(__state + 516);
         Assign(namlst, 32, __text + 190800 /* "ARCHITECTURE" */, 12);

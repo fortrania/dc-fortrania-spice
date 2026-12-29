@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_ANA()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(728);
+        byte* __state = _context.Heap.AllocateSavedState(728);
         byte* a = __state + 712;
         byte* an = __state + 718;
         byte* anword = __state + 0;

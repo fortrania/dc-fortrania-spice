@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_ZZEKNRML()
     {
-        byte* __state = _stateMemory.Allocate(436616);
+        byte* __state = _context.Heap.AllocateSavedState(436616);
         int* logops = (int*)(__state + 436592);
         int* logcde = (int*)(__state + 436580);
         int* cmpops = (int*)(__state + 436552);

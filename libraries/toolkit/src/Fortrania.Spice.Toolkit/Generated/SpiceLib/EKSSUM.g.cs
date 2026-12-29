@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_EKSSUM()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(16);
+        byte* __state = _context.Heap.AllocateSavedState(16);
         byte* typstr = __state + 0;
         Assign(typstr, 4, __text + 50048 /* "CHR" */, 3);
         Assign(typstr + 4, 4, __text + 50056 /* "DP" */, 2);

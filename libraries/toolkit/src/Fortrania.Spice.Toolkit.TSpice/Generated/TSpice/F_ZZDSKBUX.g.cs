@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_ZZDSKBUX()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(352568);
+        byte* __state = _context.Heap.AllocateSavedState(352568);
         int* bids = (int*)(__state + 271064);
         byte* targs = __state + 1736;
         byte* fixrfs = __state + 32;

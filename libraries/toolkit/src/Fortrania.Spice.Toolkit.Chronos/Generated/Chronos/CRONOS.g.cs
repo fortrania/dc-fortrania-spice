@@ -33,7 +33,7 @@ public unsafe partial class ChronosMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_CRONOS()
     {
-        byte* __state = _stateMemory.Allocate(18080);
+        byte* __state = _context.Heap.AllocateSavedState(18080);
         int* first = (int*)(__state + 18072);
         first[0] = 1;
         _state_CRONOS = __state;

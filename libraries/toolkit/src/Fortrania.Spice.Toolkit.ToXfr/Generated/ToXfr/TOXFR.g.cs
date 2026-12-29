@@ -34,7 +34,7 @@ public unsafe partial class ToXfrMain
     private byte* _load_TOXFR()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(600);
+        byte* __state = _context.Heap.AllocateSavedState(600);
         byte* binext = __state + 0;
         byte* xfrext = __state + 411;
         Assign(binext, 3, __text /* "BSP" */, 3);

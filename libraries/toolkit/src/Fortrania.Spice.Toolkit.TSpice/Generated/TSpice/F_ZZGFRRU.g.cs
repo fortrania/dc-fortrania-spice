@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_ZZGFRRU()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(224);
+        byte* __state = _context.Heap.AllocateSavedState(224);
         byte* target = __state + 0;
         byte* obsrvr = __state + 112;
         Assign(target, 36, __text + 5064 /* "EARTH" */, 5);

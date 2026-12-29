@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_DASA2L()
     {
-        byte* __state = _stateMemory.Allocate(812376);
+        byte* __state = _context.Heap.AllocateSavedState(812376);
         int* next = (int*)(__state + 812288);
         int* prev = (int*)(__state + 812312);
         int* recszs = (int*)(__state + 812328);

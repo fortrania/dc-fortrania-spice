@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_ZZSCAD01()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(544);
+        byte* __state = _context.Heap.AllocateSavedState(544);
         byte* namlst = __state + 0;
         int* kvmaxn = (int*)(__state + 512);
         int* ibix = (int*)(__state + 480);

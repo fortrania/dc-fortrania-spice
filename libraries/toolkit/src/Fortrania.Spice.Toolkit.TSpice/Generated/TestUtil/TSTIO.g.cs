@@ -34,7 +34,7 @@ public unsafe partial class TestUtil
     private byte* _load_TSTIO()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(1136);
+        byte* __state = _context.Heap.AllocateSavedState(1136);
         byte* ports = __state + 416;
         byte* files = __state + 544;
         int* units = (int*)(__state + 1052);

@@ -34,7 +34,7 @@ public unsafe partial class Support
     private byte* _load_NSPLG()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(1280);
+        byte* __state = _context.Heap.AllocateSavedState(1280);
         byte* mystr = __state + 0;
         byte* seen = __state + 1032;
         byte* hide = __state + 1152;

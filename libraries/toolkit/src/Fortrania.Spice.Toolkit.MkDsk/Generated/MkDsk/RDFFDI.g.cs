@@ -34,7 +34,7 @@ public unsafe partial class MkDskMain
     private byte* _load_RDFFDI()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(3752);
+        byte* __state = _context.Heap.AllocateSavedState(3752);
         byte* fmtsav = __state + 424;
         Assign(fmtsav, 255, __text + 18008 /* "X" */, 1);
         _state_RDFFDI = __state;

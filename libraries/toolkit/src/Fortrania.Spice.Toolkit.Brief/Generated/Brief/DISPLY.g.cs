@@ -33,7 +33,7 @@ public unsafe partial class BriefMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DISPLY()
     {
-        byte* __state = _stateMemory.Allocate(36001376);
+        byte* __state = _context.Heap.AllocateSavedState(36001376);
         _state_DISPLY = __state;
         return __state;
     }

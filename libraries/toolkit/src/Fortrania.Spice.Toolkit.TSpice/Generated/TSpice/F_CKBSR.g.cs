@@ -34,7 +34,7 @@ public unsafe partial class TSpiceMain
     private byte* _load_F_CKBSR()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(533616);
+        byte* __state = _context.Heap.AllocateSavedState(533616);
         byte* cks = __state + 127576;
         int* nseg = (int*)(__state + 533544);
         Assign(cks, 255, __text + 88656 /* "bsr1.bc" */, 7);

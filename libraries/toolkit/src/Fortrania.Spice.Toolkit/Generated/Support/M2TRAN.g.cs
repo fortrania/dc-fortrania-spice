@@ -34,7 +34,7 @@ public unsafe partial class Support
     private byte* _load_M2TRAN()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(744);
+        byte* __state = _context.Heap.AllocateSavedState(744);
         byte* quick = __state + 16;
         int* temps = (int*)(__state + 668);
         int* checks = (int*)(__state + 92);

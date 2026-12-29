@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_DASA2L()
     {
-        byte* __state = _stateMemory.Allocate(2264);
+        byte* __state = _context.Heap.AllocateSavedState(2264);
         int* next = (int*)(__state + 1108);
         int* prev = (int*)(__state + 1156);
         int* nw = (int*)(__state + 1140);

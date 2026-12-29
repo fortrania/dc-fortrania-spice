@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_ZZBODTRN()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(2217328);
+        byte* __state = _context.Heap.AllocateSavedState(2217328);
         int* first = (int*)(__state + 2217316);
         int* nodata = (int*)(__state + 2217184);
         int* nwatch = (int*)(__state + 2217312);

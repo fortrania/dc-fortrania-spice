@@ -34,7 +34,7 @@ public unsafe partial class MkSpkMain
     private byte* _load_SETUP()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(24);
+        byte* __state = _context.Heap.AllocateSavedState(24);
         byte* alldlm = __state + 0;
         Assign(alldlm, 3, __text + 14464 /* "TAB" */, 3);
         Assign(alldlm + 3, 3, __text + 14472 /* "EOL" */, 3);

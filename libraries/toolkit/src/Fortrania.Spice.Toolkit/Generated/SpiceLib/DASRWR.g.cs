@@ -34,7 +34,7 @@ public unsafe partial class SpiceLib
     private byte* _load_DASRWR()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(31512);
+        byte* __state = _context.Heap.AllocateSavedState(31512);
         int* pass1 = (int*)(__state + 31504);
         byte* rcbufc = __state + 0;
         int* unit = (int*)(__state + 31496);

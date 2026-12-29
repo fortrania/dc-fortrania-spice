@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_NPARSD()
     {
-        byte* __state = _stateMemory.Allocate(2800);
+        byte* __state = _context.Heap.AllocateSavedState(2800);
         double* lookup = (double*)(__state + 1032);
         int* first = (int*)(__state + 2756);
         lookup[0] = 1.0;

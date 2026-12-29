@@ -34,7 +34,7 @@ public unsafe partial class SpacitMain
     private byte* _load_SUMPCK()
     {
         byte* __text = _textBlock;
-        byte* __state = _stateMemory.Allocate(2336);
+        byte* __state = _context.Heap.AllocateSavedState(2336);
         byte* menutl = __state + 648;
         byte* menuvl = __state + 872;
         byte* menutx = __state + 672;

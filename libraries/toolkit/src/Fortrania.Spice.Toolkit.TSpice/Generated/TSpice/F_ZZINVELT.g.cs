@@ -33,7 +33,7 @@ public unsafe partial class TSpiceMain
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_F_ZZINVELT()
     {
-        byte* __state = _stateMemory.Allocate(184);
+        byte* __state = _context.Heap.AllocateSavedState(184);
         _state_F_ZZINVELT = __state;
         return __state;
     }

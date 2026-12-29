@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SPKR10()
     {
-        byte* __state = _stateMemory.Allocate(56);
+        byte* __state = _context.Heap.AllocateSavedState(56);
         _state_SPKR10 = __state;
         return __state;
     }

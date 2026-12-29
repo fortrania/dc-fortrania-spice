@@ -33,7 +33,7 @@ public unsafe partial class SpiceLib
     [MethodImpl(MethodImplOptions.NoInlining)]
     private byte* _load_SGMETA()
     {
-        byte* __state = _stateMemory.Allocate(88);
+        byte* __state = _context.Heap.AllocateSavedState(88);
         int* lstbeg = (int*)(__state + 4);
         lstbeg[0] = -1;
         _state_SGMETA = __state;
